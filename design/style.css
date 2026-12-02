@@ -1,0 +1,289 @@
+@charset "UTF-8";
+
+:root {
+    color-scheme: light;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #e9e7e1;
+    color: #111;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+}
+
+body:not(.reader-open) {
+    overflow: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 20px 6vw;
+    background: rgba(233, 231, 225, 0.94);
+    backdrop-filter: blur(10px);
+}
+
+.site-header[hidden],
+.reader-hint[hidden] {
+    display: none;
+}
+
+.logo {
+    margin-right: auto;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+.back-link,
+.language-toggle {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+}
+
+.site-header .whatsapp-link {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 8px 10px;
+    border: 1px solid #111;
+    background: transparent;
+    color: inherit;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-align: center;
+    transition: border-color 0.12s ease;
+}
+
+.site-header .whatsapp-link::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #25d366;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.24s ease 0.12s;
+}
+
+.site-header .whatsapp-link:hover,
+.site-header .whatsapp-link:focus-visible {
+    border-color: #25d366;
+}
+
+.site-header .whatsapp-link:hover::before,
+.site-header .whatsapp-link:focus-visible::before {
+    transform: scaleX(1);
+}
+
+.back-link {
+    text-transform: uppercase;
+}
+
+.back-link:hover {
+    opacity: 0.55;
+}
+
+.language-toggle {
+    padding: 8px 10px;
+    border: 1px solid #111;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.reader {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 20px 6vw 50px;
+}
+
+body:not(.reader-open) .reader {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+.book {
+    width: 100%;
+}
+
+.book-cover {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    min-height: 100vh;
+    min-height: 100svh;
+    place-items: end center;
+    overflow: hidden;
+    padding: clamp(24px, 5vh, 56px) 24px;
+    background: #1B1D1C;
+    color: #f4f3ef;
+}
+
+.cover-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+.open-book {
+    position: relative;
+    z-index: 1;
+    padding: 15px 24px;
+    border: 1px solid rgba(244, 243, 239, 0.65);
+    background: rgba(17, 17, 17, 0.76);
+    backdrop-filter: blur(8px);
+    color: inherit;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.open-book:hover {
+    background: #f4f3ef;
+    color: #111;
+    transform: translateY(-2px);
+}
+
+.open-book:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.portfolio-pages {
+    display: grid;
+    width: 100%;
+    gap: clamp(36px, 6vw, 76px);
+}
+
+.portfolio-pages[hidden],
+.portfolio-footer[hidden],
+.book-cover[hidden],
+.reader-error[hidden] {
+    display: none;
+}
+
+.portfolio-footer {
+    display: flex;
+    justify-content: center;
+    padding: 36px 0 12px;
+}
+
+.portfolio-footer .whatsapp-link {
+    padding: 10px 14px;
+    background: #25d366;
+    color: #111;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.portfolio-footer .whatsapp-link:hover {
+    background: #55e487;
+    transform: translateY(-2px);
+}
+
+.sheet-label {
+    margin: 0 0 10px;
+    color: #68665f;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-align: right;
+    text-transform: uppercase;
+}
+
+.sheet-content {
+    width: 100%;
+    aspect-ratio: 1.414 / 1;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 16px 34px rgba(27, 25, 19, 0.16);
+}
+
+.sheet-content canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.reader-error {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    margin: 0;
+    padding: 12px 16px;
+    background: #7d211b;
+    color: #fff;
+    font-size: 14px;
+}
+
+.reader-hint {
+    margin-top: 16px;
+    color: #68665f;
+    font-size: 11px;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .site-header {
+        gap: 14px;
+        padding: 16px 5vw;
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        font-size: 11px;
+    }
+
+    .back-link {
+        max-width: 110px;
+        font-size: 9px;
+        line-height: 1.4;
+    }
+
+    .reader {
+        padding: 10px 5vw 36px;
+    }
+
+    .book-cover {
+        padding-bottom: max(28px, env(safe-area-inset-bottom));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
